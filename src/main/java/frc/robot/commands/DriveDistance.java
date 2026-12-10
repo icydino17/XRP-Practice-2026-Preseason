@@ -5,6 +5,7 @@
 package frc.robot.commands;
 
 import frc.robot.subsystems.Drivetrain;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class DriveDistance extends Command {
@@ -49,6 +50,10 @@ public class DriveDistance extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
+
+    SmartDashboard.putNumber("driveDist", m_drive.getAverageDistanceInch());
+
+    SmartDashboard.putNumber("driveAngle", m_drive.getGyroAngleZ());
     // Compare distance travelled from start to desired distance
     return Math.abs(m_drive.getAverageDistanceInch()) >= m_distance;
   }
