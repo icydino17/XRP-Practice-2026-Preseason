@@ -41,18 +41,23 @@ public class DriveDistanceOnOff extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    PIDController PID = new PIDController(kP, kI, kD);
-    m_drive.arcadeDrive(m_speed, 0);
+   // PIDController PID = new PIDController(kP, kI, kD);
+    //m_drive.arcadeDrive(m_speed, 0);
     double leftDist, rightDist;
     double turn = 0;
     leftDist = m_drive.getLeftDistanceInch();
     rightDist = m_drive.getRightDistanceInch(); 
     double error = leftDist - rightDist;
     SmartDashboard.putNumber("error", error);
-   
-    turn = PID.calculate(error, 0);
 
-    PID.reset();
+    double K_P = 0.033;
+
+    double steer = error * K_P; 
+    
+    m_drive.arcadeDrive(m_speed,  steer);
+   //turn = PID.calculate(error, 0);
+
+    //PID.reset();
   }
 
   
